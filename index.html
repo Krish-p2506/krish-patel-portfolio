@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary Meta Tags -->
+    <title>Krish | IT Student • Developer • Data & AI Enthusiast</title>
+    <meta name="title" content="Krish | IT Student • Developer • Data & AI Enthusiast" />
+    <meta name="description" content="Portfolio of Krish, an Information Technology student specializing in Full-Stack Web Development, Data Science, Machine Learning, and AI Solutions. Building intelligent & interactive digital experiences." />
+    <meta name="keywords" content="Portfolio, IT Student, Software Developer, Data Science, Machine Learning, React, Python, Full-Stack, AI Enthusiast, Krish" />
+    <meta name="author" content="Krish" />
+    <meta name="theme-color" content="#07070c" />
+
+    <!-- Prevent Flash of Wrong Theme (Defaults to Dark Mode) -->
+    <script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem('portfolio-theme');
+          if (savedTheme === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.add('light');
+            document.documentElement.setAttribute('data-theme', 'light');
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', '#f6f8fc');
+          } else {
+            document.documentElement.classList.add('dark');
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Krish | IT Student • Developer • Data & AI Enthusiast" />
+    <meta property="og:description" content="Explore interactive projects, technical skillsets, internships, and intelligent digital experiences." />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="Krish | IT Student • Developer • Data & AI Enthusiast" />
+    <meta property="twitter:description" content="Explore interactive projects, technical skillsets, internships, and intelligent digital experiences." />
+    <meta property="twitter:image" content="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-[#07070c] text-slate-100 font-sans antialiased selection:bg-brand-violet/30 selection:text-brand-cyan overflow-x-hidden">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

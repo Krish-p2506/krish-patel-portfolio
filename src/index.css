@@ -1,0 +1,704 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-violet: 99 102 241;
+    --brand-cyan: 6 182 212;
+    --brand-fuchsia: 217 70 239;
+    --brand-emerald: 16 185 129;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #07070c;
+  }
+
+  body {
+    background-color: #07070c;
+    color: #f1f5f9;
+    overflow-x: hidden;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #07070c;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1e202e;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #31354c;
+  }
+
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(99, 102, 241, 0.35) rgba(13, 14, 23, 0.6);
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(13, 14, 23, 0.6);
+    border-radius: 9999px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.35);
+    border-radius: 9999px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(6, 182, 212, 0.55);
+  }
+
+  /* Hide default cursor on desktop when custom cursor is active (except in modals or on interactive controls inside modals) */
+  @media (pointer: fine) {
+    body.custom-cursor-active:not(.modal-open),
+    body.custom-cursor-active:not(.modal-open) a:not(.resume-modal-overlay *):not([role="dialog"] *),
+    body.custom-cursor-active:not(.modal-open) button:not(.resume-modal-overlay *):not([role="dialog"] *),
+    body.custom-cursor-active:not(.modal-open) input:not(.resume-modal-overlay *):not([role="dialog"] *),
+    body.custom-cursor-active:not(.modal-open) textarea:not(.resume-modal-overlay *):not([role="dialog"] *) {
+      cursor: none !important;
+    }
+
+    /* Modal cursor rules: ensure standard cursor and pointer cursor inside modals and overlays */
+    body.modal-open,
+    body.modal-open *,
+    .resume-modal-overlay,
+    .resume-modal-overlay *,
+    [role="dialog"],
+    [role="dialog"] * {
+      cursor: default;
+    }
+
+    body.modal-open button,
+    body.modal-open button *,
+    body.modal-open a,
+    body.modal-open a *,
+    body.modal-open [role="button"],
+    body.modal-open [role="button"] *,
+    .resume-modal-overlay button,
+    .resume-modal-overlay button *,
+    .resume-modal-overlay a,
+    .resume-modal-overlay a *,
+    .resume-modal-overlay [role="button"],
+    .resume-modal-overlay [role="button"] *,
+    [role="dialog"] button,
+    [role="dialog"] button *,
+    [role="dialog"] a,
+    [role="dialog"] a *,
+    [role="dialog"] [role="button"],
+    [role="dialog"] [role="button"] * {
+      cursor: pointer !important;
+    }
+
+    body.custom-cursor-active .resume-btn,
+    body.custom-cursor-active .resume-btn * {
+      cursor: pointer !important;
+    }
+  }
+}
+
+@layer components {
+  /* Glassmorphism Styles */
+  .glass-panel {
+    background: rgba(14, 15, 23, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-panel-interactive {
+    background: rgba(14, 15, 23, 0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .glass-panel-interactive:hover {
+    background: rgba(22, 24, 38, 0.85);
+    border-color: rgba(99, 102, 241, 0.35);
+    box-shadow: 0 10px 40px -10px rgba(99, 102, 241, 0.15);
+  }
+
+  .glass-card-glow {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glass-card-glow::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  }
+
+  /* Aurora Background Gradient */
+  .aurora-mesh {
+    background: 
+      radial-gradient(circle at 15% 20%, rgba(99, 102, 241, 0.12) 0%, transparent 45%),
+      radial-gradient(circle at 85% 30%, rgba(6, 182, 212, 0.1) 0%, transparent 45%),
+      radial-gradient(circle at 50% 70%, rgba(217, 70, 239, 0.08) 0%, transparent 50%);
+  }
+
+  /* Grid Background */
+  .grid-pattern {
+    background-size: 40px 40px;
+    background-image: 
+      linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  }
+
+  /* Text Gradients */
+  .text-gradient-primary {
+    background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gradient-accent {
+    background: linear-gradient(135deg, #818cf8 0%, #22d3ee 50%, #d946ef 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gradient-cyan {
+    background: linear-gradient(135deg, #22d3ee 0%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gradient-violet {
+    background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Glowing Badges */
+  .pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    color: #a5b4fc;
+  }
+}
+
+/* ============================================================================
+ * LIGHT THEME DESIGN SYSTEM (Dark Mode remains 100% default & unchanged)
+ * ============================================================================ */
+html.light {
+  color-scheme: light;
+  background-color: #f6f8fc;
+  --theme-bg: #f6f8fc;
+  --theme-bg-alt: #eef2f9;
+  --theme-surface: rgba(255, 255, 255, 0.86);
+  --theme-surface-strong: rgba(255, 255, 255, 0.96);
+  --theme-surface-inset: #f1f5f9;
+  --theme-border: rgba(15, 23, 42, 0.09);
+  --theme-border-strong: rgba(15, 23, 42, 0.16);
+  --theme-text: #0f172a;
+  --theme-text-body: #334155;
+  --theme-text-muted: #475569;
+  --theme-text-subtle: #64748b;
+  --theme-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.1), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --theme-shadow-hover: 0 18px 40px -14px rgba(79, 70, 229, 0.18), 0 4px 12px -2px rgba(2, 132, 199, 0.08);
+}
+
+/* Smooth transitions when switching themes */
+html body,
+html .app-shell,
+html header,
+html footer,
+html .tilt-card,
+html .modal-surface,
+html input,
+html textarea,
+html nav {
+  transition: background-color 0.28s ease, border-color 0.28s ease, color 0.24s ease, box-shadow 0.28s ease;
+}
+
+/* Page & Base Text */
+html.light body,
+html.light .app-shell {
+  background-color: var(--theme-bg) !important;
+  color: var(--theme-text) !important;
+}
+
+/* Light Scrollbar */
+html.light ::-webkit-scrollbar-track {
+  background: #eef2f9;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+html.light .custom-scrollbar {
+  scrollbar-color: rgba(79, 70, 229, 0.35) #eef2f9;
+}
+
+html.light .custom-scrollbar::-webkit-scrollbar-track {
+  background: #eef2f9;
+}
+
+html.light .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(79, 70, 229, 0.35);
+}
+
+html.light .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(2, 132, 199, 0.55);
+}
+
+/* Subtle Light Grid Pattern */
+html.light .grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+}
+
+/* Glass Panels */
+html.light .glass-panel,
+html.light .glass-panel-interactive {
+  background: var(--theme-surface);
+  border-color: var(--theme-border);
+  box-shadow: var(--theme-shadow);
+}
+
+html.light .glass-panel-interactive:hover {
+  background: var(--theme-surface-strong);
+  border-color: rgba(79, 70, 229, 0.32);
+  box-shadow: var(--theme-shadow-hover);
+}
+
+html.light .pill-badge {
+  background: rgba(99, 102, 241, 0.08);
+  border-color: rgba(79, 70, 229, 0.25);
+  color: #4338ca;
+}
+
+/* Dark Background Utilities -> Soft Light Surfaces */
+html.light .bg-\[\#07070c\] {
+  background-color: var(--theme-bg) !important;
+}
+
+html.light .bg-\[\#07070c\]\/85 {
+  background-color: rgba(255, 255, 255, 0.86) !important;
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08) !important;
+}
+
+html.light .bg-\[\#0e0f18\]\/95 {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  box-shadow: 0 22px 45px -12px rgba(15, 23, 42, 0.16) !important;
+}
+
+html.light .bg-\[\#0e0f18\]\/90 {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  box-shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.14) !important;
+}
+
+html.light .bg-\[\#050508\] {
+  background-color: var(--theme-bg-alt) !important;
+}
+
+html.light .bg-\[\#090a12\],
+html.light .bg-\[\#0a0b12\] {
+  background-color: #f8fafc !important;
+}
+
+html.light .bg-\[\#0d0e17\],
+html.light .bg-\[\#060919\] {
+  background-color: #f1f5f9 !important;
+}
+
+html.light .bg-slate-900 {
+  background-color: #e2e8f0 !important;
+}
+
+/* Surface Cards & Containers */
+html.light .bg-surface-100,
+html.light .bg-surface-100\/90,
+html.light .bg-surface-100\/85,
+html.light .bg-surface-100\/80,
+html.light .bg-surface-100\/70,
+html.light .bg-surface-100\/60,
+html.light .bg-surface-100\/50,
+html.light .bg-surface-100\/45,
+html.light .bg-surface-100\/40 {
+  background-color: var(--theme-surface) !important;
+  box-shadow: var(--theme-shadow);
+}
+
+html.light .hover\:bg-surface-100:hover,
+html.light .hover\:bg-surface-100\/90:hover {
+  background-color: #ffffff !important;
+}
+
+html.light .bg-white\/5,
+html.light .bg-white\/\[0\.03\] {
+  background-color: rgba(15, 23, 42, 0.04) !important;
+}
+
+html.light .bg-white\/10 {
+  background-color: rgba(15, 23, 42, 0.07) !important;
+}
+
+html.light .hover\:bg-white\/5:hover {
+  background-color: rgba(15, 23, 42, 0.05) !important;
+}
+
+html.light .hover\:bg-white\/10:hover,
+html.light .hover\:bg-white\/15:hover,
+html.light .hover\:bg-white\/20:hover {
+  background-color: rgba(15, 23, 42, 0.09) !important;
+}
+
+html.light .bg-black\/60,
+html.light .bg-black\/70,
+html.light .bg-black\/75 {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+}
+
+/* Soft Crisp Light Borders */
+html.light .border-white\/5,
+html.light .border-white\/\[0\.07\],
+html.light .border-white\/\[0\.08\],
+html.light .border-white\/10,
+html.light .border-white\/15,
+html.light .border-white\/20 {
+  border-color: var(--theme-border) !important;
+}
+
+html.light .hover\:border-white\/15:hover,
+html.light .hover\:border-white\/20:hover {
+  border-color: var(--theme-border-strong) !important;
+}
+
+/* Specific Card Hover Polish */
+html.light .tilt-card {
+  border-color: var(--theme-border);
+}
+
+html.light .tilt-card:hover {
+  box-shadow: var(--theme-shadow-hover) !important;
+}
+
+/* Hero Avatar Ring & Portrait Overlays */
+html.light .hero-avatar-frame {
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+html.light .portrait-fade {
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.55) 0%, transparent 55%) !important;
+  opacity: 0.7 !important;
+}
+
+html.light .timeline-node {
+  background-color: var(--theme-bg) !important;
+}
+
+/* Project Banner Visual Treatments in Light Mode */
+html.light .project-banner-media {
+  background-color: #e2e8f0 !important;
+}
+
+html.light .project-banner-ai,
+html.light .project-banner-health {
+  background-color: #f1f5f9 !important;
+}
+
+html.light .project-banner-ai-inner {
+  background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 52%, #fdf4ff 100%) !important;
+}
+
+html.light .project-banner-health-inner {
+  background: linear-gradient(135deg, #fff1f2 0%, #f8fafc 52%, #ecfeff 100%) !important;
+}
+
+html.light .project-banner-emblem {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  box-shadow: 0 12px 28px -8px rgba(79, 70, 229, 0.2) !important;
+}
+
+html.light .project-banner-health .project-banner-emblem {
+  border-color: rgba(244, 63, 94, 0.4) !important;
+  box-shadow: 0 12px 28px -8px rgba(244, 63, 94, 0.22) !important;
+}
+
+html.light .project-banner-fade {
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.08) 45%, transparent 100%) !important;
+}
+
+html.light .project-banner-media .project-banner-fade {
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.35) 0%, transparent 45%) !important;
+}
+
+/* Modal Backdrop & Shell in Light Mode */
+html.light .modal-backdrop {
+  background-color: rgba(15, 23, 42, 0.48) !important;
+}
+
+html.light .modal-surface {
+  background-color: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 30px 80px -20px rgba(15, 23, 42, 0.28) !important;
+}
+
+html.light .modal-close-btn {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+  color: #334155 !important;
+}
+
+html.light .modal-close-btn:hover {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: rgba(2, 132, 199, 0.5) !important;
+}
+
+html.light .modal-badge-pill {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(2, 132, 199, 0.3) !important;
+  color: #0369a1 !important;
+}
+
+html.light .modal-surface .bg-surface-100\/60,
+html.light .modal-surface .bg-surface-100\/50,
+html.light .modal-surface .bg-surface-100\/45,
+html.light .modal-surface .bg-surface-100\/40 {
+  background-color: #f8fafc !important;
+  box-shadow: none !important;
+}
+
+html.light .modal-surface .bg-rose-500\/10 {
+  background-color: #fff1f2 !important;
+}
+
+html.light .modal-surface .bg-brand-cyan\/5 {
+  background-color: #f0f9ff !important;
+}
+
+/* Text Color Hierarchy in Light Mode */
+html.light .text-white {
+  color: #0f172a !important;
+}
+
+html.light .text-slate-100 {
+  color: #0f172a !important;
+}
+
+html.light .text-slate-200 {
+  color: #1e293b !important;
+}
+
+html.light .text-slate-300 {
+  color: #334155 !important;
+}
+
+html.light .text-slate-400 {
+  color: #475569 !important;
+}
+
+html.light .hover\:text-white:hover {
+  color: #0f172a !important;
+}
+
+html.light .hover\:text-slate-200:hover {
+  color: #0f172a !important;
+}
+
+html.light .text-brand-cyan {
+  color: #0284c7 !important;
+}
+
+html.light .text-brand-cyan\/90 {
+  color: #0369a1 !important;
+}
+
+html.light .hover\:text-brand-cyan:hover,
+html.light .group:hover .group-hover\:text-brand-cyan {
+  color: #0284c7 !important;
+}
+
+html.light .text-indigo-300,
+html.light .text-indigo-200 {
+  color: #4338ca !important;
+}
+
+html.light .text-cyan-200 {
+  color: #0e7490 !important;
+}
+
+html.light .text-rose-200 {
+  color: #be123c !important;
+}
+
+html.light .text-rose-400 {
+  color: #e11d48 !important;
+}
+
+html.light .text-emerald-400 {
+  color: #059669 !important;
+}
+
+html.light .text-amber-400 {
+  color: #d97706 !important;
+}
+
+/* Rich High-Contrast Gradient Text on Light Surfaces */
+html.light .bg-clip-text.bg-gradient-to-r.from-brand-cyan.via-indigo-200.to-brand-fuchsia,
+html.light .bg-clip-text.bg-gradient-to-r.from-brand-cyan.via-indigo-300.to-brand-fuchsia {
+  background-image: linear-gradient(90deg, #0284c7 0%, #4f46e5 50%, #c026d3 100%) !important;
+}
+
+html.light .bg-clip-text.bg-gradient-to-r.from-brand-cyan.to-brand-violet {
+  background-image: linear-gradient(90deg, #0284c7 0%, #4f46e5 100%) !important;
+}
+
+html.light .group:hover .group-hover\:text-transparent {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+html.light .group:hover .group-hover\:bg-clip-text.group-hover\:from-brand-cyan.group-hover\:to-brand-violet {
+  background-image: linear-gradient(90deg, #0284c7 0%, #4f46e5 100%) !important;
+}
+
+html.light .group:hover .group-hover\:bg-clip-text.group-hover\:from-white.group-hover\:to-brand-cyan {
+  background-image: linear-gradient(90deg, #0f172a 0%, #0284c7 100%) !important;
+}
+
+/* Soft Light Frame for About Portrait */
+html.light #about .bg-gradient-to-b.from-white\/10.to-white\/5 {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(241, 245, 249, 0.9) 100%) !important;
+  box-shadow: var(--theme-shadow) !important;
+}
+
+/* Keep Crisp White Text Inside Primary Gradient Buttons & Active Pills */
+html.light .bg-gradient-to-r.from-brand-violet.to-brand-cyan,
+html.light .bg-gradient-to-r.from-brand-violet.to-brand-cyan span,
+html.light .bg-gradient-to-r.from-brand-violet.to-brand-cyan svg,
+html.light .bg-gradient-to-r.from-brand-violet\/85.to-brand-cyan\/85,
+html.light .bg-gradient-to-r.from-brand-violet\/85.to-brand-cyan\/85 span,
+html.light .bg-gradient-to-r.from-brand-violet\/85.to-brand-cyan\/85 svg,
+html.light .bg-gradient-to-r.from-brand-violet.via-indigo-500.to-brand-cyan,
+html.light .bg-gradient-to-r.from-brand-violet.via-indigo-500.to-brand-cyan span,
+html.light .bg-gradient-to-r.from-brand-violet.via-indigo-500.to-brand-cyan svg,
+html.light nav button.text-white,
+html.light nav button.text-white span {
+  color: #ffffff !important;
+}
+
+/* Fix Light-Colored Active Gradient Overlay on Mobile Drawer */
+html.light .from-brand-violet\/20.to-brand-cyan\/20 {
+  background-image: linear-gradient(to right, rgba(99, 102, 241, 0.12), rgba(6, 182, 212, 0.12)) !important;
+}
+
+/* Keep Active Tech Icons Readable on White Surfaces */
+html.light svg[style*="color: rgb(241, 245, 249)"],
+html.light svg[style*="color:#f1f5f9"],
+html.light svg[style*="color: rgb(226, 232, 240)"],
+html.light svg[style*="color:#E2E8F0"] {
+  color: #1e293b !important;
+}
+
+/* Inputs & Textareas in Light Mode */
+html.light input,
+html.light textarea {
+  background-color: #f8fafc !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  color: #0f172a !important;
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: #64748b !important;
+}
+
+html.light input:focus,
+html.light textarea:focus {
+  background-color: #ffffff !important;
+  border-color: #0284c7 !important;
+}
+
+/* About Portrait Card Overlay Text Must Stay Crisp on Dark Photo Fade */
+html.light #about .bottom-4.p-4 {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+/* Footer Accent Hairline & Glow */
+html.light footer {
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+html.light footer .border-white\/5 {
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Subtle Ambient Blobs on Light Background */
+html.light .bg-brand-violet\/10 {
+  background-color: rgba(99, 102, 241, 0.09) !important;
+}
+
+html.light .bg-brand-cyan\/10 {
+  background-color: rgba(6, 182, 212, 0.09) !important;
+}
+
+html.light .bg-brand-fuchsia\/8 {
+  background-color: rgba(217, 70, 239, 0.06) !important;
+}
+
+/* Ensure Contact Success & Copy Button Contrast */
+html.light #contact .hover\:bg-white\/10:hover {
+  background-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Make Modal Footer/Action Borders Subtle */
+html.light .border-rose-500\/20 {
+  border-color: rgba(244, 63, 94, 0.25) !important;
+}
+
+html.light .border-emerald-500\/20 {
+  border-color: rgba(16, 185, 129, 0.28) !important;
+}
+
+html.light .border-brand-cyan\/20 {
+  border-color: rgba(2, 132, 199, 0.25) !important;
+}
+
+html.light .border-brand-cyan\/30 {
+  border-color: rgba(2, 132, 199, 0.35) !important;
+}
+
+/* Scroll Progress Glow Softening */
+html.light .shadow-\[0_0_12px_rgba\(6\,182\,212\,0\.8\)\] {
+  box-shadow: 0 0 10px rgba(2, 132, 199, 0.45) !important;
+}
